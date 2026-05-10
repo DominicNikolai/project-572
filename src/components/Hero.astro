@@ -1,217 +1,218 @@
-<div class="layout">
-
-  <div class="layout__middle">
-    <p class="layout__middle-text layout__middle-text--left">|</p>
-    <p class="layout__middle-text layout__middle-text--right">Trace Coordinates:<br> Unknown ✵</p>
+<div class='layout'>
+  <div class='layout__middle'>
+    <p class='layout__middle-text layout__middle-text--left'>|</p>
+    <p class='layout__middle-text layout__middle-text--right'>
+      Trace Coordinates:<br /> Unknown ✵
+    </p>
   </div>
 
-  <div class="layout__footer">
-    <p class="layout__footer-text">LV</p>
-    <p class="layout__footer-text">426</p>
+  <div class='layout__footer'>
+    <p class='layout__footer-text'>LV</p>
+    <p class='layout__footer-text'>426</p>
   </div>
 
-  <div class="layout__label layout__label--top-left">
-    <span class="layout__label-text">Vessel<br>Event Horizon</span>
+  <div class='layout__label layout__label--top-left'>
+    <span class='layout__label-text'>Vessel<br />Event Horizon</span>
   </div>
-  <div class="layout__label layout__label--top-right">
-    <span class="layout__label-text">Mission<br>Deep Space Retrieval</span>
+  <div class='layout__label layout__label--top-right'>
+    <span class='layout__label-text'>Mission<br />Deep Space Retrieval</span>
   </div>
-  <div class="layout__label layout__label--bottom-left">
-    Core<br> Singularity Drive<br> Operational Log
+  <div class='layout__label layout__label--bottom-left'>
+    Core<br /> Singularity Drive<br /> Operational Log
   </div>
-  <div class="layout__label layout__label--bottom-right">
-    <span class="layout__label-text">Warning<br>Reality Breach<br> Detected</span>
+  <div class='layout__label layout__label--bottom-right'>
+    <span class='layout__label-text'
+      >Warning<br />Reality Breach<br /> Detected</span
+    >
   </div>
 
-  <div class="layout__text-wrapper">
-
-  </div>
+  <div class='layout__text-wrapper'></div>
 </div>
 
 <script>
-  import * as THREE from "three";
+  import * as THREE from 'three';
 
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
-import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHelper.js";
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+  import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper.js';
 
-import Stats from "three/examples/jsm/libs/stats.module.js";
+  import Stats from 'three/examples/jsm/libs/stats.module.js';
 
-import { GUI } from "dat.gui";
+  import { GUI } from 'dat.gui';
 
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { FilmPass } from "three/examples/jsm/postprocessing/FilmPass.js";
-import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
+  import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+  import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+  import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+  import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+  import { FilmPass } from 'three/examples/jsm/postprocessing/FilmPass.js';
+  import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 
-import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
-import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
+  import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
+  import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 
-let renderer, scene, camera;
-let stats, tetrahedron, tetrahedronFrame;
-let rectLight1, rectLight2, rectLight3;
-let helper1, helper2, helper3;
-let composer, noisePass, bwPass, bloomPass, filmPass, smaaPass;
-let gui, params;
-let atmosphereParticles;
-let rain;
+  let renderer, scene, camera;
+  let stats, tetrahedron, tetrahedronFrame;
+  let rectLight1, rectLight2, rectLight3;
+  let helper1, helper2, helper3;
+  let composer, noisePass, bwPass, bloomPass, filmPass, smaaPass;
+  let gui, params;
+  let atmosphereParticles;
+  let rain;
 
-init();
+  init();
 
-function init() {
-  params = {
-    rotationSpeed: 1,
-    light1Intensity: 10,
-    light1Width: 1,
-    light1Height: 20,
-    light1Color: 0xff6a00,
-    light2Intensity: 20,
-    light2Width: 3,
-    light2Height: 20,
-    light2Color: 0x0066ff,
-    light3Intensity: 10,
-    light3Width: 1,
-    light3Height: 20,
-    light3Color: 0xff9000,
-    noiseAmount: 0.15,
-    blackAndWhite: 0.1,
-    bloomStrength: 1.1,
-    bloomRadius: 0.6,
-    bloomThreshold: 0.2,
-    filmNoiseIntensity: 0.35,
-    filmScanlineIntensity: 0.5,
-    filmScanlineCount: 2048,
-    atmosphereParticleCount: 1000,
-    rainCount: 5000,
-    rainSpeed: 0.1,
-    rainOpacity: 0.3
-  };
+  function init() {
+    params = {
+      rotationSpeed: 1,
+      light1Intensity: 10,
+      light1Width: 1,
+      light1Height: 20,
+      light1Color: 0xff6a00,
+      light2Intensity: 20,
+      light2Width: 3,
+      light2Height: 20,
+      light2Color: 0x0066ff,
+      light3Intensity: 10,
+      light3Width: 1,
+      light3Height: 20,
+      light3Color: 0xff9000,
+      noiseAmount: 0.15,
+      blackAndWhite: 0.1,
+      bloomStrength: 1.1,
+      bloomRadius: 0.6,
+      bloomThreshold: 0.2,
+      filmNoiseIntensity: 0.35,
+      filmScanlineIntensity: 0.5,
+      filmScanlineCount: 2048,
+      atmosphereParticleCount: 1000,
+      rainCount: 5000,
+      rainSpeed: 0.1,
+      rainOpacity: 0.3
+    };
 
-  RectAreaLightUniformsLib.init();
+    RectAreaLightUniformsLib.init();
 
-  renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setAnimationLoop(animation);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 2;
-  document.body.appendChild(renderer.domElement);
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setAnimationLoop(animation);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 2;
+    document.body.appendChild(renderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(
-    45,
-    window.innerWidth / window.innerHeight,
-    1,
-    1000
-  );
-  camera.position.set(0, 5, -15);
+    camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      1,
+      1000
+    );
+    camera.position.set(0, 5, -15);
 
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05080a);
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05080a);
 
-  // RectAreaLights for atmospheric lighting
-  rectLight1 = new THREE.RectAreaLight(
-    params.light1Color,
-    params.light1Intensity,
-    params.light1Width,
-    params.light1Height
-  );
-  rectLight1.position.set(-5, 10, 5);
-  rectLight1.lookAt(0, 5, 0);
-  scene.add(rectLight1);
+    // RectAreaLights for atmospheric lighting
+    rectLight1 = new THREE.RectAreaLight(
+      params.light1Color,
+      params.light1Intensity,
+      params.light1Width,
+      params.light1Height
+    );
+    rectLight1.position.set(-5, 10, 5);
+    rectLight1.lookAt(0, 5, 0);
+    scene.add(rectLight1);
 
-  rectLight2 = new THREE.RectAreaLight(
-    params.light2Color,
-    params.light2Intensity,
-    params.light2Width,
-    params.light2Height
-  );
-  rectLight2.position.set(0, 20, 0);
-  rectLight2.lookAt(0, 5, 0);
-  scene.add(rectLight2);
+    rectLight2 = new THREE.RectAreaLight(
+      params.light2Color,
+      params.light2Intensity,
+      params.light2Width,
+      params.light2Height
+    );
+    rectLight2.position.set(0, 20, 0);
+    rectLight2.lookAt(0, 5, 0);
+    scene.add(rectLight2);
 
-  rectLight3 = new THREE.RectAreaLight(
-    params.light3Color,
-    params.light3Intensity,
-    params.light3Width,
-    params.light3Height
-  );
-  rectLight3.position.set(5, 10, 5);
-  rectLight3.lookAt(0, 5, 0);
-  scene.add(rectLight3);
+    rectLight3 = new THREE.RectAreaLight(
+      params.light3Color,
+      params.light3Intensity,
+      params.light3Width,
+      params.light3Height
+    );
+    rectLight3.position.set(5, 10, 5);
+    rectLight3.lookAt(0, 5, 0);
+    scene.add(rectLight3);
 
-  // Add helpers to visualize the lights
-  helper1 = updateLightHelper(rectLight1);
-  helper2 = updateLightHelper(rectLight2);
-  helper3 = updateLightHelper(rectLight3);
+    // Add helpers to visualize the lights
+    helper1 = updateLightHelper(rectLight1);
+    helper2 = updateLightHelper(rectLight2);
+    helper3 = updateLightHelper(rectLight3);
 
-  // Ground floor
-  const geoFloor = new THREE.PlaneGeometry(100, 100);
-  const matStdFloor = new THREE.MeshStandardMaterial({
-    color: 0x111111,
-    roughness: 0.9,
-    metalness: 0.5
-  });
-  const mshStdFloor = new THREE.Mesh(geoFloor, matStdFloor);
-  mshStdFloor.rotation.x = -Math.PI * 0.5;
-  scene.add(mshStdFloor);
+    // Ground floor
+    const geoFloor = new THREE.PlaneGeometry(100, 100);
+    const matStdFloor = new THREE.MeshStandardMaterial({
+      color: 0x111111,
+      roughness: 0.9,
+      metalness: 0.5
+    });
+    const mshStdFloor = new THREE.Mesh(geoFloor, matStdFloor);
+    mshStdFloor.rotation.x = -Math.PI * 0.5;
+    scene.add(mshStdFloor);
 
-  // Main Tetrahedron Object
-  const geometry = new THREE.TetrahedronGeometry(3, 0);
-  const material = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.2,
-    metalness: 0.8
-  });
-  tetrahedron = new THREE.Mesh(geometry, material);
-  tetrahedron.position.set(0, 6, 0);
-  scene.add(tetrahedron);
+    // Main Tetrahedron Object
+    const geometry = new THREE.TetrahedronGeometry(3, 0);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.2,
+      metalness: 0.8
+    });
+    tetrahedron = new THREE.Mesh(geometry, material);
+    tetrahedron.position.set(0, 6, 0);
+    scene.add(tetrahedron);
 
-  // Frame around the Tetrahedron
-  const geometryFrame = new THREE.TetrahedronGeometry(5, 1);
-  const materialFrame = new THREE.MeshBasicMaterial({
-    wireframe: true,
-    transparent: true,
-    opacity: 0.15,
-    color: 0x5522aa
-  });
-  tetrahedronFrame = new THREE.Mesh(geometryFrame, materialFrame);
-  tetrahedronFrame.position.set(0, 6, 0);
-  scene.add(tetrahedronFrame);
+    // Frame around the Tetrahedron
+    const geometryFrame = new THREE.TetrahedronGeometry(5, 1);
+    const materialFrame = new THREE.MeshBasicMaterial({
+      wireframe: true,
+      transparent: true,
+      opacity: 0.15,
+      color: 0x5522aa
+    });
+    tetrahedronFrame = new THREE.Mesh(geometryFrame, materialFrame);
+    tetrahedronFrame.position.set(0, 6, 0);
+    scene.add(tetrahedronFrame);
 
-  // Atmosphere particles
-  createAtmosphereParticles();
+    // Atmosphere particles
+    createAtmosphereParticles();
 
-  // Neon signs
-  createNeonSign("TYRELL", 0x00ffff, new THREE.Vector3(-2, 10, 5));
-  createNeonSign("ATARI", 0xff00ff, new THREE.Vector3(3, 8, 5));
+    // Neon signs
+    createNeonSign('TYRELL', 0x00ffff, new THREE.Vector3(-2, 10, 5));
+    createNeonSign('ATARI', 0xff00ff, new THREE.Vector3(3, 8, 5));
 
-  // Rain effect
-  createRainEffect();
+    // Rain effect
+    createRainEffect();
 
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.copy(tetrahedron.position);
-  controls.update();
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(tetrahedron.position);
+    controls.update();
 
-  // Post-processing
-  composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
+    // Post-processing
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
 
-  // Noise shader
-  const noiseShader = {
-    uniforms: {
-      tDiffuse: { value: null },
-      amount: { value: params.noiseAmount }
-    },
-    vertexShader: `
+    // Noise shader
+    const noiseShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        amount: { value: params.noiseAmount }
+      },
+      vertexShader: `
       varying vec2 vUv;
       void main() {
         vUv = uv;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
     `,
-    fragmentShader: `
+      fragmentShader: `
       uniform sampler2D tDiffuse;
       uniform float amount;
       varying vec2 vUv;
@@ -225,25 +226,25 @@ function init() {
         gl_FragColor = color;
       }
     `
-  };
+    };
 
-  noisePass = new ShaderPass(noiseShader);
-  composer.addPass(noisePass);
+    noisePass = new ShaderPass(noiseShader);
+    composer.addPass(noisePass);
 
-  // Color grading shader
-  const colorGradingShader = {
-    uniforms: {
-      tDiffuse: { value: null },
-      amount: { value: params.blackAndWhite }
-    },
-    vertexShader: `
+    // Color grading shader
+    const colorGradingShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        amount: { value: params.blackAndWhite }
+      },
+      vertexShader: `
       varying vec2 vUv;
       void main() {
         vUv = uv;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
     `,
-    fragmentShader: `
+      fragmentShader: `
       uniform sampler2D tDiffuse;
       uniform float amount;
       varying vec2 vUv;
@@ -257,201 +258,201 @@ function init() {
         gl_FragColor = color;
       }
     `
-  };
+    };
 
-  bwPass = new ShaderPass(colorGradingShader);
-  composer.addPass(bwPass);
+    bwPass = new ShaderPass(colorGradingShader);
+    composer.addPass(bwPass);
 
-  // Bloom pass
-  bloomPass = new UnrealBloomPass(
-    new THREE.Vector2(window.innerWidth, window.innerHeight),
-    params.bloomStrength,
-    params.bloomRadius,
-    params.bloomThreshold
-  );
-  composer.addPass(bloomPass);
+    // Bloom pass
+    bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      params.bloomStrength,
+      params.bloomRadius,
+      params.bloomThreshold
+    );
+    composer.addPass(bloomPass);
 
-  // Film grain and scanlines
-  filmPass = new FilmPass(
-    params.filmNoiseIntensity,
-    params.filmScanlineIntensity,
-    params.filmScanlineCount,
-    false
-  );
-  composer.addPass(filmPass);
+    // Film grain and scanlines
+    filmPass = new FilmPass(
+      params.filmNoiseIntensity,
+      params.filmScanlineIntensity,
+      params.filmScanlineCount,
+      false
+    );
+    composer.addPass(filmPass);
 
-  // SMAA for anti-aliasing
-  smaaPass = new SMAAPass(
-    window.innerWidth * renderer.getPixelRatio(),
-    window.innerHeight * renderer.getPixelRatio()
-  );
-  composer.addPass(smaaPass);
+    // SMAA for anti-aliasing
+    smaaPass = new SMAAPass(
+      window.innerWidth * renderer.getPixelRatio(),
+      window.innerHeight * renderer.getPixelRatio()
+    );
+    composer.addPass(smaaPass);
 
-  window.addEventListener("resize", onWindowResize);
+    window.addEventListener('resize', onWindowResize);
 
-  stats = new Stats();
-  document.body.appendChild(stats.dom);
+    stats = new Stats();
+    document.body.appendChild(stats.dom);
 
-  // GUI
-  gui = new GUI();
-  gui.add(params, "rotationSpeed", 0, 5);
+    // GUI
+    gui = new GUI();
+    gui.add(params, 'rotationSpeed', 0, 5);
 
-  const light1Folder = gui.addFolder("Orange Light");
-  light1Folder.add(params, "light1Intensity", 0, 20).onChange((value) => {
-    rectLight1.intensity = value;
-    helper1 = updateLightHelper(rectLight1, helper1);
-  });
-  light1Folder.addColor(params, "light1Color").onChange((value) => {
-    rectLight1.color.setHex(value);
-    helper1 = updateLightHelper(rectLight1, helper1);
-  });
-  light1Folder.add(params, "light1Width", 0.1, 20).onChange((value) => {
-    rectLight1.width = value;
-    helper1 = updateLightHelper(rectLight1, helper1);
-  });
-  light1Folder.add(params, "light1Height", 1, 20).onChange((value) => {
-    rectLight1.height = value;
-    helper1 = updateLightHelper(rectLight1, helper1);
-  });
+    const light1Folder = gui.addFolder('Orange Light');
+    light1Folder.add(params, 'light1Intensity', 0, 20).onChange(value => {
+      rectLight1.intensity = value;
+      helper1 = updateLightHelper(rectLight1, helper1);
+    });
+    light1Folder.addColor(params, 'light1Color').onChange(value => {
+      rectLight1.color.setHex(value);
+      helper1 = updateLightHelper(rectLight1, helper1);
+    });
+    light1Folder.add(params, 'light1Width', 0.1, 20).onChange(value => {
+      rectLight1.width = value;
+      helper1 = updateLightHelper(rectLight1, helper1);
+    });
+    light1Folder.add(params, 'light1Height', 1, 20).onChange(value => {
+      rectLight1.height = value;
+      helper1 = updateLightHelper(rectLight1, helper1);
+    });
 
-  const light2Folder = gui.addFolder("Blue Light");
-  light2Folder.add(params, "light2Intensity", 0, 20).onChange((value) => {
-    rectLight2.intensity = value;
-    helper2 = updateLightHelper(rectLight2, helper2);
-  });
-  light2Folder.addColor(params, "light2Color").onChange((value) => {
-    rectLight2.color.setHex(value);
-    helper2 = updateLightHelper(rectLight2, helper2);
-  });
-  light2Folder.add(params, "light2Width", 0.1, 20).onChange((value) => {
-    rectLight2.width = value;
-    helper2 = updateLightHelper(rectLight2, helper2);
-  });
-  light2Folder.add(params, "light2Height", 1, 20).onChange((value) => {
-    rectLight2.height = value;
-    helper2 = updateLightHelper(rectLight2, helper2);
-  });
+    const light2Folder = gui.addFolder('Blue Light');
+    light2Folder.add(params, 'light2Intensity', 0, 20).onChange(value => {
+      rectLight2.intensity = value;
+      helper2 = updateLightHelper(rectLight2, helper2);
+    });
+    light2Folder.addColor(params, 'light2Color').onChange(value => {
+      rectLight2.color.setHex(value);
+      helper2 = updateLightHelper(rectLight2, helper2);
+    });
+    light2Folder.add(params, 'light2Width', 0.1, 20).onChange(value => {
+      rectLight2.width = value;
+      helper2 = updateLightHelper(rectLight2, helper2);
+    });
+    light2Folder.add(params, 'light2Height', 1, 20).onChange(value => {
+      rectLight2.height = value;
+      helper2 = updateLightHelper(rectLight2, helper2);
+    });
 
-  const light3Folder = gui.addFolder("Yellow Light");
-  light3Folder.add(params, "light3Intensity", 0, 20).onChange((value) => {
-    rectLight3.intensity = value;
-    helper3 = updateLightHelper(rectLight3, helper3);
-  });
-  light3Folder.addColor(params, "light3Color").onChange((value) => {
-    rectLight3.color.setHex(value);
-    helper3 = updateLightHelper(rectLight3, helper3);
-  });
-  light3Folder.add(params, "light3Width", 0.1, 20).onChange((value) => {
-    rectLight3.width = value;
-    helper3 = updateLightHelper(rectLight3, helper3);
-  });
-  light3Folder.add(params, "light3Height", 1, 20).onChange((value) => {
-    rectLight3.height = value;
-    helper3 = updateLightHelper(rectLight3, helper3);
-  });
+    const light3Folder = gui.addFolder('Yellow Light');
+    light3Folder.add(params, 'light3Intensity', 0, 20).onChange(value => {
+      rectLight3.intensity = value;
+      helper3 = updateLightHelper(rectLight3, helper3);
+    });
+    light3Folder.addColor(params, 'light3Color').onChange(value => {
+      rectLight3.color.setHex(value);
+      helper3 = updateLightHelper(rectLight3, helper3);
+    });
+    light3Folder.add(params, 'light3Width', 0.1, 20).onChange(value => {
+      rectLight3.width = value;
+      helper3 = updateLightHelper(rectLight3, helper3);
+    });
+    light3Folder.add(params, 'light3Height', 1, 20).onChange(value => {
+      rectLight3.height = value;
+      helper3 = updateLightHelper(rectLight3, helper3);
+    });
 
-  gui.add(params, "noiseAmount", 0, 0.5).onChange((value) => {
-    noisePass.uniforms.amount.value = value;
-  });
+    gui.add(params, 'noiseAmount', 0, 0.5).onChange(value => {
+      noisePass.uniforms.amount.value = value;
+    });
 
-  gui.add(params, "blackAndWhite", 0, 1).onChange((value) => {
-    bwPass.uniforms.amount.value = value;
-  });
+    gui.add(params, 'blackAndWhite', 0, 1).onChange(value => {
+      bwPass.uniforms.amount.value = value;
+    });
 
-  gui.add(params, "bloomStrength", 0, 3).onChange((value) => {
-    bloomPass.strength = Number(value);
-  });
+    gui.add(params, 'bloomStrength', 0, 3).onChange(value => {
+      bloomPass.strength = Number(value);
+    });
 
-  gui.add(params, "bloomRadius", 0, 1).onChange((value) => {
-    bloomPass.radius = Number(value);
-  });
+    gui.add(params, 'bloomRadius', 0, 1).onChange(value => {
+      bloomPass.radius = Number(value);
+    });
 
-  gui.add(params, "bloomThreshold", 0, 1).onChange((value) => {
-    bloomPass.threshold = Number(value);
-  });
+    gui.add(params, 'bloomThreshold', 0, 1).onChange(value => {
+      bloomPass.threshold = Number(value);
+    });
 
-  gui.add(params, "filmNoiseIntensity", 0, 1).onChange((value) => {
-    filmPass.uniforms.nIntensity.value = value;
-  });
+    gui.add(params, 'filmNoiseIntensity', 0, 1).onChange(value => {
+      filmPass.uniforms.nIntensity.value = value;
+    });
 
-  gui.add(params, "filmScanlineIntensity", 0, 1).onChange((value) => {
-    filmPass.uniforms.sIntensity.value = value;
-  });
+    gui.add(params, 'filmScanlineIntensity', 0, 1).onChange(value => {
+      filmPass.uniforms.sIntensity.value = value;
+    });
 
-  gui.add(params, "filmScanlineCount", 0, 4096).onChange((value) => {
-    filmPass.uniforms.sCount.value = value;
-  });
+    gui.add(params, 'filmScanlineCount', 0, 4096).onChange(value => {
+      filmPass.uniforms.sCount.value = value;
+    });
 
-  gui.add(params, "atmosphereParticleCount", 0, 5000).onChange((value) => {
-    updateAtmosphereParticles(value);
-  });
+    gui.add(params, 'atmosphereParticleCount', 0, 5000).onChange(value => {
+      updateAtmosphereParticles(value);
+    });
 
-  const rainFolder = gui.addFolder("Rain");
-  rainFolder.add(params, "rainCount", 0, 15000).onChange((value) => {
-    updateRainEffect();
-  });
-  rainFolder.add(params, "rainSpeed", 0, 0.5).onChange((value) => {
-    updateRainEffect();
-  });
-  rainFolder.add(params, "rainOpacity", 0, 1).onChange((value) => {
-    rain.material.opacity = value;
-  });
-}
-
-function updateLightHelper(light, helper) {
-  if (helper) {
-    light.remove(helper);
+    const rainFolder = gui.addFolder('Rain');
+    rainFolder.add(params, 'rainCount', 0, 15000).onChange(value => {
+      updateRainEffect();
+    });
+    rainFolder.add(params, 'rainSpeed', 0, 0.5).onChange(value => {
+      updateRainEffect();
+    });
+    rainFolder.add(params, 'rainOpacity', 0, 1).onChange(value => {
+      rain.material.opacity = value;
+    });
   }
-  helper = new RectAreaLightHelper(light);
-  light.add(helper);
-  return helper;
-}
 
-function createNeonSign(text, color, position) {
-  const fontLoader = new FontLoader();
-  fontLoader.load(
-    "https://threejs.org/examples/fonts/helvetiker_regular.typeface.json",
-    (font) => {
-      const geometry = new TextGeometry(text, {
-        font: font,
-        size: 1,
-        height: 0.1,
-        curveSegments: 12,
-        bevelEnabled: false
-      });
+  function updateLightHelper(light, helper) {
+    if (helper) {
+      light.remove(helper);
+    }
+    helper = new RectAreaLightHelper(light);
+    light.add(helper);
+    return helper;
+  }
 
-      geometry.computeBoundingBox();
-      const centerOffset =
-        -0.5 * (geometry.boundingBox.max.x - geometry.boundingBox.min.x);
+  function createNeonSign(text, color, position) {
+    const fontLoader = new FontLoader();
+    fontLoader.load(
+      'https://threejs.org/examples/fonts/helvetiker_regular.typeface.json',
+      font => {
+        const geometry = new TextGeometry(text, {
+          font: font,
+          size: 1,
+          height: 0.1,
+          curveSegments: 12,
+          bevelEnabled: false
+        });
 
-      const material = new THREE.MeshBasicMaterial({ color: color });
-      const mesh = new THREE.Mesh(geometry, material);
+        geometry.computeBoundingBox();
+        const centerOffset =
+          -0.5 * (geometry.boundingBox.max.x - geometry.boundingBox.min.x);
 
-      mesh.position.x += centerOffset; // Center the text horizontally
+        const material = new THREE.MeshBasicMaterial({ color: color });
+        const mesh = new THREE.Mesh(geometry, material);
 
-      // Create a container for the mesh and its glow
-      const container = new THREE.Object3D();
-      container.add(mesh);
-      container.position.copy(position);
+        mesh.position.x += centerOffset; // Center the text horizontally
 
-      // Make the container face the camera
-      container.lookAt(camera.position);
+        // Create a container for the mesh and its glow
+        const container = new THREE.Object3D();
+        container.add(mesh);
+        container.position.copy(position);
 
-      scene.add(container);
+        // Make the container face the camera
+        container.lookAt(camera.position);
 
-      // Add glow effect
-      const glowMaterial = new THREE.ShaderMaterial({
-        uniforms: {
-          color: { value: new THREE.Color(color) }
-        },
-        vertexShader: `
+        scene.add(container);
+
+        // Add glow effect
+        const glowMaterial = new THREE.ShaderMaterial({
+          uniforms: {
+            color: { value: new THREE.Color(color) }
+          },
+          vertexShader: `
         varying vec3 vNormal;
         void main() {
           vNormal = normalize(normalMatrix * normal);
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
       `,
-        fragmentShader: `
+          fragmentShader: `
         uniform vec3 color;
         varying vec3 vNormal;
         void main() {
@@ -459,49 +460,49 @@ function createNeonSign(text, color, position) {
           gl_FragColor = vec4(color, 1.0) * intensity;
         }
       `,
-        transparent: true,
-        blending: THREE.AdditiveBlending
-      });
-      const glowMesh = new THREE.Mesh(geometry, glowMaterial);
-      glowMesh.position.x += centerOffset; // Center the glow horizontally
-      glowMesh.scale.multiplyScalar(1.1);
-      container.add(glowMesh);
+          transparent: true,
+          blending: THREE.AdditiveBlending
+        });
+        const glowMesh = new THREE.Mesh(geometry, glowMaterial);
+        glowMesh.position.x += centerOffset; // Center the glow horizontally
+        glowMesh.scale.multiplyScalar(1.1);
+        container.add(glowMesh);
 
-      container.userData.isNeonSign = true;
-    }
-  );
-}
-
-function createAtmosphereParticles() {
-  const particlesGeometry = new THREE.BufferGeometry();
-  const particlePositions = new Float32Array(
-    params.atmosphereParticleCount * 3
-  );
-  const particleSizes = new Float32Array(params.atmosphereParticleCount);
-
-  for (let i = 0; i < params.atmosphereParticleCount; i++) {
-    const i3 = i * 3;
-    particlePositions[i3] = (Math.random() - 0.5) * 40;
-    particlePositions[i3 + 1] = Math.random() * 20;
-    particlePositions[i3 + 2] = (Math.random() - 0.5) * 40;
-    particleSizes[i] = Math.random() * 0.1 + 0.05;
+        container.userData.isNeonSign = true;
+      }
+    );
   }
 
-  particlesGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(particlePositions, 3)
-  );
-  particlesGeometry.setAttribute(
-    "size",
-    new THREE.BufferAttribute(particleSizes, 1)
-  );
+  function createAtmosphereParticles() {
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlePositions = new Float32Array(
+      params.atmosphereParticleCount * 3
+    );
+    const particleSizes = new Float32Array(params.atmosphereParticleCount);
 
-  const particlesMaterial = new THREE.ShaderMaterial({
-    uniforms: {
-      time: { value: 0 },
-      color: { value: new THREE.Color(0xaaaaaa) }
-    },
-    vertexShader: `
+    for (let i = 0; i < params.atmosphereParticleCount; i++) {
+      const i3 = i * 3;
+      particlePositions[i3] = (Math.random() - 0.5) * 40;
+      particlePositions[i3 + 1] = Math.random() * 20;
+      particlePositions[i3 + 2] = (Math.random() - 0.5) * 40;
+      particleSizes[i] = Math.random() * 0.1 + 0.05;
+    }
+
+    particlesGeometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(particlePositions, 3)
+    );
+    particlesGeometry.setAttribute(
+      'size',
+      new THREE.BufferAttribute(particleSizes, 1)
+    );
+
+    const particlesMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        time: { value: 0 },
+        color: { value: new THREE.Color(0xaaaaaa) }
+      },
+      vertexShader: `
       uniform float time;
       attribute float size;
       varying float vSize;
@@ -514,7 +515,7 @@ function createAtmosphereParticles() {
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
-    fragmentShader: `
+      fragmentShader: `
       uniform vec3 color;
       varying float vSize;
       void main() {
@@ -525,105 +526,104 @@ function createAtmosphereParticles() {
         gl_FragColor = vec4(finalColor, strength * vSize * 10.0);
       }
     `,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    transparent: true,
-    vertexColors: true
-  });
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+      vertexColors: true
+    });
 
-  atmosphereParticles = new THREE.Points(particlesGeometry, particlesMaterial);
-  scene.add(atmosphereParticles);
-}
-
-function createRainEffect() {
-  const rainGeometry = new THREE.BufferGeometry();
-  const rainPositions = new Float32Array(params.rainCount * 3);
-  const rainVelocities = new Float32Array(params.rainCount * 3);
-
-  for (let i = 0; i < params.rainCount * 3; i += 3) {
-    rainPositions[i] = Math.random() * 60 - 30;
-    rainPositions[i + 1] = Math.random() * 50;
-    rainPositions[i + 2] = Math.random() * 60 - 30;
-
-    rainVelocities[i] = 0;
-    rainVelocities[i + 1] =
-      -Math.random() * params.rainSpeed - params.rainSpeed;
-    rainVelocities[i + 2] = 0;
+    atmosphereParticles = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(atmosphereParticles);
   }
 
-  rainGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(rainPositions, 3)
-  );
-  rainGeometry.setAttribute(
-    "velocity",
-    new THREE.BufferAttribute(rainVelocities, 3)
-  );
+  function createRainEffect() {
+    const rainGeometry = new THREE.BufferGeometry();
+    const rainPositions = new Float32Array(params.rainCount * 3);
+    const rainVelocities = new Float32Array(params.rainCount * 3);
 
-  const rainMaterial = new THREE.PointsMaterial({
-    color: 0xaaaaaa,
-    size: 0.1,
-    transparent: true,
-    opacity: params.rainOpacity
-  });
+    for (let i = 0; i < params.rainCount * 3; i += 3) {
+      rainPositions[i] = Math.random() * 60 - 30;
+      rainPositions[i + 1] = Math.random() * 50;
+      rainPositions[i + 2] = Math.random() * 60 - 30;
 
-  rain = new THREE.Points(rainGeometry, rainMaterial);
-  scene.add(rain);
-}
-
-function updateAtmosphereParticles(count) {
-  scene.remove(atmosphereParticles);
-  params.atmosphereParticleCount = count;
-  createAtmosphereParticles();
-}
-
-function updateRainEffect() {
-  scene.remove(rain);
-  createRainEffect();
-}
-
-function onWindowResize() {
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  composer.setSize(window.innerWidth, window.innerHeight);
-}
-
-function animation(time) {
-  const t = time * 0.001;
-
-  tetrahedron.rotation.y = t * params.rotationSpeed;
-  tetrahedronFrame.rotation.y = t * 0.5 * params.rotationSpeed;
-
-  // Animate atmosphere particles
-  atmosphereParticles.material.uniforms.time.value = t;
-
-  // Animate rain
-  const rainPositions = rain.geometry.attributes.position.array;
-  const rainVelocities = rain.geometry.attributes.velocity.array;
-
-  for (let i = 0; i < rainPositions.length; i += 3) {
-    rainPositions[i + 1] += rainVelocities[i + 1];
-
-    if (rainPositions[i + 1] < 0) {
-      rainPositions[i + 1] = 50;
+      rainVelocities[i] = 0;
+      rainVelocities[i + 1] =
+        -Math.random() * params.rainSpeed - params.rainSpeed;
+      rainVelocities[i + 2] = 0;
     }
+
+    rainGeometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(rainPositions, 3)
+    );
+    rainGeometry.setAttribute(
+      'velocity',
+      new THREE.BufferAttribute(rainVelocities, 3)
+    );
+
+    const rainMaterial = new THREE.PointsMaterial({
+      color: 0xaaaaaa,
+      size: 0.1,
+      transparent: true,
+      opacity: params.rainOpacity
+    });
+
+    rain = new THREE.Points(rainGeometry, rainMaterial);
+    scene.add(rain);
   }
 
-  rain.geometry.attributes.position.needsUpdate = true;
+  function updateAtmosphereParticles(count) {
+    scene.remove(atmosphereParticles);
+    params.atmosphereParticleCount = count;
+    createAtmosphereParticles();
+  }
 
-  // Update neon signs to face camera
-  scene.traverse((object) => {
-    if (object.userData.isNeonSign) {
-      object.lookAt(camera.position);
+  function updateRainEffect() {
+    scene.remove(rain);
+    createRainEffect();
+  }
+
+  function onWindowResize() {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    composer.setSize(window.innerWidth, window.innerHeight);
+  }
+
+  function animation(time) {
+    const t = time * 0.001;
+
+    tetrahedron.rotation.y = t * params.rotationSpeed;
+    tetrahedronFrame.rotation.y = t * 0.5 * params.rotationSpeed;
+
+    // Animate atmosphere particles
+    atmosphereParticles.material.uniforms.time.value = t;
+
+    // Animate rain
+    const rainPositions = rain.geometry.attributes.position.array;
+    const rainVelocities = rain.geometry.attributes.velocity.array;
+
+    for (let i = 0; i < rainPositions.length; i += 3) {
+      rainPositions[i + 1] += rainVelocities[i + 1];
+
+      if (rainPositions[i + 1] < 0) {
+        rainPositions[i + 1] = 50;
+      }
     }
-  });
 
-  composer.render();
-  stats.update();
-}
+    rain.geometry.attributes.position.needsUpdate = true;
 
-// Start the animation
-renderer.setAnimationLoop(animation);
+    // Update neon signs to face camera
+    scene.traverse(object => {
+      if (object.userData.isNeonSign) {
+        object.lookAt(camera.position);
+      }
+    });
 
+    composer.render();
+    stats.update();
+  }
+
+  // Start the animation
+  renderer.setAnimationLoop(animation);
 </script>
