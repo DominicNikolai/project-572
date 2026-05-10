@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=Space+Mono&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=Space+Mono&display=swap');
 
 *,
 *::after,
@@ -10,8 +10,8 @@
   --color-background: rgb(20, 24, 30);
   --color-foreground: rgb(230, 230, 230);
   --color-accent: rgb(100, 200, 255);
-  --font-primary: "Cormorant", serif;
-  --font-mono: "Space Mono", monospace;
+  --font-primary: 'Cormorant', serif;
+  --font-mono: 'Space Mono', monospace;
   --margin: 32px;
   --gutter: 16px;
 }
@@ -162,7 +162,7 @@ canvas {
 }
 
 .layout__text-wrapper h1::after {
-  content: "";
+  content: '';
   display: block;
   width: 50%;
   height: 1px;
